@@ -4,7 +4,7 @@ import config
 
 logger = logging.getLogger(__name__)
 
-def send_telegram_message(message: str):
+def send_telegram_message(message: str, reply_markup: dict = None):
     """
     Sends a message to the configured Telegram chat/topic.
     """
@@ -22,6 +22,9 @@ def send_telegram_message(message: str):
         "text": message,
         "parse_mode": "HTML"
     }
+
+    if reply_markup:
+        payload['reply_markup'] = reply_markup
 
     # Add message_thread_id if defined (for topics)
     if hasattr(config, 'TELEGRAM_TOPIC_ID') and config.TELEGRAM_TOPIC_ID:

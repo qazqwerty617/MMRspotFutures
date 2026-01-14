@@ -253,13 +253,33 @@ class SpreadBot:
             f"<b>{symbol}USDT</b>\n"
             f"{emoji} <b>{abs(spread):.2f}%</b>\n"
             f"Futures  ${item['futures_price']}\n"
-            f"Spot ${item['spot_price']}\n\n"
-            f"<a href='https://www.mexc.com/exchange/{symbol}_USDT'>👉 SPOT</a> | "
-            f"<a href='https://futures.mexc.com/exchange/{symbol}_USDT'>FUTURES 👈</a>\n"
-            f"<a href='mexc://exchange/{symbol}_USDT'>📱 App (Try)</a>"
+            f"Spot ${item['spot_price']}"
         )
         
-        send_telegram_message(msg)
+        # Create Inline Keyboard with App Links
+        # Note: mexc:// scheme is used to try opening the app directly
+        reply_markup = {
+            "inline_keyboard": [
+                [
+                    {
+                        "text": "📱 SPOT",
+                        "url": f"mexc://exchange/{symbol}_USDT"
+                    },
+                    {
+                        "text": "📱 FUTURES",
+                        "url": f"mexc://futures/detail/{symbol}_USDT" 
+                    }
+                ],
+                [
+                    {
+                        "text": "🌐 Web Spot",
+                        "url": f"https://www.mexc.com/exchange/{symbol}_USDT"
+                    }
+                ]
+            ]
+        }
+        
+        send_telegram_message(msg, reply_markup=reply_markup)
         logger.info(f"Sent alert for {symbol} ({spread:.2f}%)")
 
 if __name__ == "__main__":
