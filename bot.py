@@ -257,23 +257,18 @@ class SpreadBot:
         )
         
         # Create Inline Keyboard with App Links
-        # Note: mexc:// scheme is used to try opening the app directly
+        # Telegram only supports https:// in buttons. 
+        # Using web links which usually open the app (Universal Links)
         reply_markup = {
             "inline_keyboard": [
                 [
                     {
                         "text": "📱 SPOT",
-                        "url": f"mexc://exchange/{symbol}_USDT"
+                        "url": f"https://www.mexc.com/exchange/{symbol}_USDT"
                     },
                     {
                         "text": "📱 FUTURES",
-                        "url": f"mexc://futures/detail/{symbol}_USDT" 
-                    }
-                ],
-                [
-                    {
-                        "text": "🌐 Web Spot",
-                        "url": f"https://www.mexc.com/exchange/{symbol}_USDT"
+                        "url": f"https://futures.mexc.com/exchange/{symbol}_USDT" 
                     }
                 ]
             ]
